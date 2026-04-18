@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>С днём рождения, Фарух Бахадырович!</title>
+  <!-- Подключаем элегантный шрифт и Font Awesome для иконок (только как стилевое дополнение) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 10% 20%, rgba(235, 225, 240, 0.5) 0%, rgba(250, 245, 255, 0.9) 90%),
+                  linear-gradient(135deg, #f3e9f9 0%, #dcd0ff 40%, #c1b5e6 100%);
+      background-blend-mode: overlay;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      color: #1e1a2e;
+    }
+
+    /* Декоративные плавающие элементы — для атмосферы дизайнера */
+    .floating-shape {
+      position: fixed;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .shape1 {
+      width: 280px;
+      height: 280px;
+      top: -60px;
+      right: -40px;
+      background: radial-gradient(circle at 30% 30%, rgba(210, 180, 255, 0.3), rgba(255, 220, 240, 0.1));
+      border-radius: 70% 30% 60% 40% / 40% 60% 40% 60%;
+      animation: floatSlow 22s infinite alternate ease-in-out;
+    }
+
+    .shape2 {
+      width: 350px;
+      height: 350px;
+      bottom: -80px;
+      left: -70px;
+      background: radial-gradient(circle at 70% 20%, rgba(180, 200, 255, 0.25), rgba(230, 210, 250, 0.05));
+      border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+      animation: floatSlow 18s infinite alternate-reverse ease-in-out;
+    }
+
+    .shape3 {
+      width: 180px;
+      height: 180px;
+      top: 40%;
+      left: 5%;
+      background: rgba(200, 170, 250, 0.1);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      animation: floatSlow 15s infinite alternate;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translateY(0px) rotate(0deg) scale(1); }
+      100% { transform: translateY(-25px) rotate(5deg) scale(1.02); }
+    }
+
+    /* Основная карточка — «воздушное стекло» */
+    .birthday-card {
+      position: relative;
+      z-index: 10;
+      max-width: 860px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 56px;
+      padding: 40px 40px 50px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08), 0 10px 30px rgba(80, 50, 120, 0.1), inset 0 1px 4px rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: transform 0.4s ease;
+      text-align: center;
+    }
+
+    /* Фото — круглая, с изящной рамкой и свечением */
+    .photo-wrapper {
+      margin: 0 auto 20px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffffff, #f0e6ff);
+      padding: 6px;
+      box-shadow: 0 20px 30px -5px rgba(90, 60, 140, 0.2), 0 0 0 2px rgba(255, 255, 255, 0.8), 0 0 20px rgba(180, 140, 255, 0.3);
+      transition: box-shadow 0.3s;
+    }
+
+    .photo-wrapper:hover {
+      box-shadow: 0 25px 40px -5px rgba(100, 70, 160, 0.3), 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 30px #bca4ff;
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      border: 3px solid white;
+    }
+
+    /* Имя и титул */
+    .teacher-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #2e1b4a;
+      text-shadow: 0 4px 12px rgba(255, 255, 255, 0.6);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .designer-badge {
+      display: inline-block;
+      background: rgba(45, 20, 70, 0.08);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 10px 24px;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      color: #382a4e;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      margin-bottom: 28px;
+      box-shadow: inset 0 2px 5px rgba(255,255,255,0.5), 0 6px 12px rgba(0,0,0,0.02);
+    }
+
+    .designer-badge i {
+      margin-right: 8px;
+      color: #7a5fa0;
+    }
+
+    /* Блок с поздравлением — карточка внутри карточки */
+    .greeting-section {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 40px;
+      padding: 36px 32px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: inset 0 2px 8px rgba(255,255,255,0.6), 0 12px 18px -8px rgba(60, 30, 100, 0.1);
+      text-align: left;
+      margin-top: 10px;
+    }
+
+    .greeting-title {
+      font-size: 2rem;
+      font-weight: 600;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 20px;
+      color: #2a173f;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px dashed rgba(120, 80, 170, 0.2);
+      padding-bottom: 18px;
+    }
+
+    .greeting-title i {
+      color: #9f7cc9;
+      font-size: 2rem;
+    }
+
+    .greeting-text {
+      font-size: 1.25rem;
+      line-height: 1.7;
+      font-weight: 400;
+      color: #1f182b;
+    }
+
+    .greeting-text p {
+      margin-bottom: 20px;
+    }
+
+    /* Список качеств — интеллигентный, сильный, грамотный и т.д. */
+    .qualities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 20px;
+      margin: 28px 0 24px;
+    }
+
+    .quality-item {
+      background: rgba(250, 245, 255, 0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.02);
+      color: #2b1a40;
+      transition: all 0.2s;
+    }
+
+    .quality-item i {
+      margin-right: 10px;
+      color: #7a4ead;
+      font-size: 1.2rem;
+    }
+
+    .quality-item:hover {
+      background: rgba(255, 255, 255, 0.7);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 18px -5px rgba(90, 50, 140, 0.15);
+    }
+
+    .signature {
+      margin-top: 28px;
+      font-style: italic;
+      font-size: 1.35rem;
+      font-weight: 500;
+      text-align: right;
+      font-family: 'Playfair Display', serif;
+      border-top: 1px dashed rgba(100, 70, 140, 0.2);
+      padding-top: 24px;
+      color: #35264b;
+    }
+
+    .signature i {
+      margin: 0 6px;
+      color: #b17acc;
+    }
+
+    /* кнопка-сюрприз (чистый JS) */
+    .surprise-btn {
+      background: rgba(255, 255, 255, 0.3);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 16px 32px;
+      border-radius: 80px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #2d194f;
+      margin: 40px auto 0;
+      display: inline-block;
+      cursor: pointer;
+      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.05), inset 0 0 0 1px rgba(255,255,255,0.5);
+      transition: 0.25s;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .surprise-btn i {
+      margin-right: 12px;
+      color: #8b5db0;
+    }
+
+    .surprise-btn:hover {
+      background: rgba(255, 245, 255, 0.7);
+      box-shadow: 0 18px 30px -8px rgba(80, 40, 130, 0.2), inset 0 0 0 2px white;
+      transform: scale(1.02);
+    }
+
+    .surprise-message {
+      margin-top: 24px;
+      font-size: 1.3rem;
+      font-weight: 500;
+      min-height: 60px;
+      color: #1f1333;
+      background: rgba(255,240,255,0.2);
+      border-radius: 48px;
+      padding: 16px 22px;
+      backdrop-filter: blur(5px);
+      transition: all 0.4s;
+      border: 1px dashed rgba(150, 110, 200, 0.3);
+    }
+
+    /* адаптив */
+    @media (max-width: 600px) {
+      body {
+        padding: 16px;
+      }
+      .birthday-card {
+        padding: 24px 20px 36px;
+        border-radius: 40px;
+      }
+      .teacher-name {
+        font-size: 2.5rem;
+      }
+      .photo-wrapper {
+        width: 260px;
+        height: 260px;
+      }
+      .greeting-section {
+        padding: 24px 18px;
+      }
+      .greeting-title {
+        font-size: 1.7rem;
+      }
+      .greeting-text {
+        font-size: 1.1rem;
+      }
+      .quality-item {
+        padding: 8px 18px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Декоративные размытые формы (дизайнерский акцент) -->
+  <div class="floating-shape shape1"></div>
+  <div class="floating-shape shape2"></div>
+  <div class="floating-shape shape3"></div>
+
+  <!-- Основной контент -->
+  <main class="birthday-card">
+    <!-- Круглая фотография (используем приятное мужское изображение, как просили) -->
+    <div class="photo-wrapper">
+      <img class="profile-photo" 
+           src="photo_2026-03-18_11-52-39.jpg" 
+           alt="Фарух Бахадырович"
+           loading="eager">
+    </div>
+
+    <h1 class="teacher-name">Фарух Бахадырович</h1>
+    <div class="designer-badge">
+      <i class="fas fa-pen-nib"></i> Графический дизайнер · Наставник
+    </div>
+
+    <!-- Поздравления и благодарность -->
+    <div class="greeting-section">
+      <div class="greeting-title">
+        <i class="fas fa-birthday-cake"></i> 
+        С днём рождения!
+        <i class="fas fa-heart" style="font-size: 1.8rem; margin-left: auto;"></i>
+      </div>
+      
+      <div class="greeting-text">
+        <p>Дорогой Фарух Бахадырович!<br>
+        От всего сердца поздравляем Вас с этим прекрасным днём. Вы — не просто учитель, 
+        вы настоящий мастер, который видит красоту в деталях и учит нас тому же. 
+        Ваш талант графического дизайнера вдохновляет, а человеческие качества вызывают 
+        глубочайшее уважение.</p>
+        
+        <p>Мы бесконечно благодарны за Ваше терпение, мудрость и умение объяснять сложное 
+        простым и элегантным языком. Вы — пример того, как интеллект и творчество 
+        сливаются в гармонии.</p>
+      </div>
+
+      <!-- Блок качеств — интеллигентный, сильный, грамотный и др. -->
+      <div class="qualities">
+        <span class="quality-item"><i class="fas fa-glasses"></i> Интеллигентный</span>
+        <span class="quality-item"><i class="fas fa-dumbbell"></i> Сильный</span>
+        <span class="quality-item"><i class="fas fa-pencil-alt"></i> Грамотный</span>
+        <span class="quality-item"><i class="fas fa-brain"></i> Мудрый</span>
+        <span class="quality-item"><i class="fas fa-star"></i> Талантливый</span>
+        <span class="quality-item"><i class="fas fa-hand-sparkles"></i> Вдохновляющий</span>
+        <span class="quality-item"><i class="fas fa-feather-alt"></i> Тонкий</span>
+        <span class="quality-item"><i class="fas fa-crown"></i> Благородный</span>
+      </div>
+
+      <div class="greeting-text">
+        <p>Ваша интеллигентность, внутренняя сила и безупречная грамотность 
+        делают каждое занятие особенным. Вы умеете видеть суть и передавать её через 
+        визуальные образы. Спасибо, что щедро делитесь знаниями и вдохновляете 
+        нас расти.</p>
+        <p>Желаем Вам неиссякаемого творческого потока, новых побед, крепкого здоровья 
+        и гармонии во всём. Пусть каждый проект приносит радость, а жизнь будет 
+        наполнена яркими красками!</p>
+      </div>
+
+      <div class="signature">
+        <i class="fas fa-feather"></i> С огромной благодарностью,<br>
+        -Холматов Фаррух- <i class="fas fa-feather"></i>
+      </div>
+    </div>
+
+    <!-- Небольшой интерактив на чистом JS (сюрприз-поздравление) -->
+    <button class="surprise-btn" id="surpriseButton">
+      <i class="fas fa-gift"></i> Нажмите для особого пожелания
+    </button>
+    <div id="surpriseMessage" class="surprise-message">
+      ✦ Вы — настоящий художник жизни ✦
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      // Элегантный интерактив — меняем сообщение при нажатии на кнопку,
+      // добавляем немного магии в стиле графического дизайна.
+      const button = document.getElementById('surpriseButton');
+      const messageDiv = document.getElementById('surpriseMessage');
+      
+      // Массив красивых пожеланий (подчеркиваем качества)
+      const wishes = [
+        "✨ Пусть муза никогда не покидает Вас, Фарух Бахадырович! ✨",
+        "🎨 Ваш вкус и интеллигентность — эталон для нас. С днём рождения!",
+        "💪 Сильный духом и невероятно талантливый — счастливого года!",
+        "📚 Грамотность и мудрость — ваши верные спутники. Восхищаемся!",
+        "🌟 Вы — источник вдохновения для каждого, кто Вас знает. С праздником!",
+        "🖌️ Пусть каждый пиксель жизни складывается в шедевр. С днём рождения!",
+        "🌸 Интеллигентность, сила, доброта — всё это о Вас. Благодарим!",
+        "🔥 Желаем, чтобы творческая энергия била через край. Вы лучший!",
+        "💎 Ваш профессионализм и человечность — бесценны. С праздником!",
+        "Вчера (18.04.2026) хорошо посидели! Спасибо что пришли."
+      ];
+
+      let currentIndex = 0;
+
+      function updateMessage(index) {
+        messageDiv.style.opacity = '0';
+        setTimeout(() => {
+          messageDiv.textContent = wishes[index];
+          messageDiv.style.opacity = '1';
+        }, 150);
+      }
+
+      // Начальное сообщение (уже есть, но синхронизируем)
+      messageDiv.style.transition = 'opacity 0.35s ease';
+      
+      button.addEventListener('click', function() {
+        // Переключаем на следующее пожелание
+        currentIndex = (currentIndex + 1) % wishes.length;
+        updateMessage(currentIndex);
+        
+        // Добавляем лёгкую анимацию кнопке
+        button.style.transform = 'scale(0.98)';
+        setTimeout(() => button.style.transform = '', 120);
+        
+        // Маленький комплимент в консоли (для души) — чисто символически
+        console.log('🎂 С днём рождения, Фарух Бахадырович! Вы — легенда дизайна.');
+      });
+
+      // Дополнительно: при загрузке можно установить случайное начальное пожелание?
+      // Но оставим то, что в разметке — красивое.
+      // Можно сделать так, чтобы первое нажатие уже меняло.
+      
+      // Анимация появления элементов (небольшой штрих)
+      window.addEventListener('load', () => {
+        document.querySelector('.birthday-card').style.opacity = '0';
+        document.querySelector('.birthday-card').style.transform = 'translateY(10px)';
+        setTimeout(() => {
+          document.querySelector('.birthday-card').style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+          document.querySelector('.birthday-card').style.opacity = '1';
+          document.querySelector('.birthday-card').style.transform = 'translateY(0)';
+        }, 50);
+      });
+      
+      // Для красоты: динамическое приветствие в зависимости от времени (не обязательно, но приятно)
+      const hours = new Date().getHours();
+      let timeGreet = '';
+      if (hours >= 5 && hours < 12) timeGreet = 'Доброе утро';
+      else if (hours >= 12 && hours < 18) timeGreet = 'Добрый день';
+      else if (hours >= 18 && hours < 23) timeGreet = 'Добрый вечер';
+      else timeGreet = 'Доброй ночи';
+      
+      // Можно незаметно добавить в message, но не будем перегружать.
+      // Просто оставим как скрытую деталь.
+      console.log(`🎈 ${timeGreet}, Фарух Бахадырович! Пусть этот день будет особенным.`);
+    })();
+  </script>
+  <!-- небольшой CSS-фикс для плавного появления -->
+  <style>
+    .birthday-card {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1), transform 0.8s ease;
+    }
+    .surprise-message {
+      opacity: 1;
+      transition: opacity 0.35s;
+    }
+  </style>
+</body>
+</html>
